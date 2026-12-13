@@ -17,4 +17,14 @@ struct IMG
     std::vector<int> pix;
 };
 
+struct CONFIG
+{
+    std::string input_path;
+    std::string output_path;
+    std::string operation;
+
+    int kernel_size = 3;
+    int stride = 1;
+};
+
 #endif

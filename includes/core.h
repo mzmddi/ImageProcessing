@@ -14,13 +14,17 @@ class Core
 {
 
     IMG input_img;
+    CONFIG config;
 
 public:
     Core() {};
 
+    void parse(int argc, char *argv[]);
+
+    void run();
+
     void load(std::string filename);
     void save(std::string filename);
-
 
     // --- TESTING AREA ---
 

@@ -94,9 +94,54 @@ void Core::save(std::string filename)
     }
 };
 
+void Core::parse(int argc, char *argv[])
+{
+
+    CONFIG config;
+
+    for (int i = 1; i < argc; ++i)
+    {
+        std::string arg = argv[i];
+
+        if (arg == "--input" && i + 1 < argc)
+        {
+            config.input_path = argv[++i];
+        }
+
+        else if (arg == "--output" && i + 1 < argc)
+        {
+            config.output_path = argv[++i];
+        }
+
+        else if (arg == "--kernel" && i + 1 < argc)
+        {
+            config.output_path = std::stoi(argv[++i]);
+        }
+
+        else
+        {
+            std::cout << "Unrecognized CLI: " << arg << std::endl;
+        };
+    };
+
+    this->config = config;
+};
+
 void Core::get_IMG_data()
 {
     std::cout << "input img shape (rows, cols, dim): \t" << this->input_img.rows << ", " << this->input_img.cols << ", " << this->input_img.pix_dim << std::endl;
     std::cout << "Expected size of image: \t\t" << this->input_img.rows * this->input_img.cols * this->input_img.pix_dim << std::endl;
     std::cout << "Actual size of image: \t\t\t" << this->input_img.pix.size() << std::endl;
+
+    std::cout << "config.input_path: " << this->config.input_path << std::endl;
+};
+
+void Core::run()
+{
+    this->load(this->config.input_path);
+
+    // operation step
+    // maybe do a switch case with the function as the value for the enum config.operation?
+
+    this->save(config.output_path);
 }
