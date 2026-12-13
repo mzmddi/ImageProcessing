@@ -1,3 +1,6 @@
+
+ARGS=("$@")
+
 mkdir build
 cd build
 
@@ -12,7 +15,7 @@ fi
 
 if [ -f "./imgproc" ]; then
 clear
-./imgproc
+./imgproc "${ARGS[@]}"
 else
 echo "Executable was not found"
 fi
